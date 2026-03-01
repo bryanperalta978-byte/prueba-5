@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tienda — Nosotros</title>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+  <nav id="menu-nav" aria-label="Navegación principal">
+    <div id="navigation-bar">
+      <ul>
+        <li><a href="index.html"><span>Inicio</span></a></li>
+        <li><a href="servicios.html"><span>Servicios</span></a></li>
+        <li><a href="productos.html"><span>Productos</span></a></li>
+        <li><a href="nosotros.html" aria-current="page"><span>Nosotros</span></a></li>
+        <li><a href="contacto.html"><span>Contacto</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="busqueda" style="max-width:1000px;margin:10px auto 30px;padding:0 10px;">
+    <form action="productos.html" method="get" style="display:flex;gap:8px;">
+      <input type="search" name="q" placeholder="Buscar productos..." aria-label="Buscar" 
+             style="flex:1;padding:12px;border-radius:6px;border:1px solid #ccc;" />
+      <button type="submit" style="padding:12px 16px;border-radius:6px;border:0;cursor:pointer;">Buscar</button>
+    </form>
+  </section>
+
+  <main style="max-width:1000px;margin:0 auto;padding:0 10px 40px;">
+    <header style="text-align:center;margin:10px 0 24px;">
+      <h1 style="margin:0;font-weight:800;">NOSOTROS</h1>
+      <p>Nos encargamos de rescatar piezas con historia y las acercamos a nuevos hogares, para que puedan ser apreciadas por las nuevas generaciones.</p>
+    </header>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+      <article style="background:#fff;border-radius:10px;padding:16px;">
+        <h3>Nuestra Misión</h3>
+        <p>Ademas de promover el consumo responsable mediante productos que son restaurados y curados, para su uso.</p>
+      </article>
+      <article style="background:#fff;border-radius:10px;padding:16px;">
+        <h3>Nuestro Equipo</h3>
+        <p>El equipo esta encargado de tener artesanos, restauradores y coleccionistas apasionados por lo vintage, todo para que vuelva a su antigua gloria.</p>
+      </article>
+      <article style="background:#fff;border-radius:10px;padding:16px;">
+        <h3>Compromiso</h3>
+        <p>Transparencia en procedencia, materiales y estado de conservación.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer style="max-width:1000px;margin:0 auto 40px;padding:16px 10px;text-align:center;">
+    <small>© 2025 Tienda Vintage — Sobre nosotros</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tienda — Productos</title>
+  <link rel="stylesheet" href="index.css"/>
+  <style>
+    /* Estilos para los productos */
+    .producto {
+      background: #afe98e;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+      transition: all 0.3s ease; /* Transición suave */
+      cursor: pointer; /* Cambia el cursor a pointer */
+      text-align: center; /* Centra el contenido */
+    }
+
+    /* Resaltado al pasar el cursor */
+    .producto:hover {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); /* Sombra más prominente */
+      transform: translateY(-5px); /* Levanta el producto */
+      border: 2px solid #f0ed65; /* Borde azul para resaltar */
+    }
+
+    .producto h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .producto p {
+      margin: 8px 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .producto strong {
+      font-size: 16px;
+      color: #2c3e50;
+    }
+
+    /* Estilos para las imágenes */
+    .producto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Ajuste de la grid para productos */
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <nav id="menu-nav" aria-label="Navegación principal">
+    <div id="navigation-bar">
+      <ul>
+        <li><a href="index.html"><span>Inicio</span></a></li>
+        <li><a href="servicios.html"><span>Servicios</span></a></li>
+        <li><a href="productos.html" aria-current="page"><span>Productos</span></a></li>
+        <li><a href="nosotros.html"><span>Nosotros</span></a></li>
+        <li><a href="contacto.html"><span>Contacto</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="busqueda" style="max-width:1000px;margin:10px auto 30px;padding:0 10px;">
+    <form action="productos.html" method="get" style="display:flex;gap:8px;">
+      <input type="search" name="q" placeholder="Buscar productos vintage..." aria-label="Buscar"
+             style="flex:1;padding:12px;border-radius:6px;border:1px solid #8ab5f5;" />
+      <button type="submit" style="padding:12px 16px;border-radius:6px;border:0;cursor:pointer;">Buscar</button>
+    </form>
+  </section>
+
+  <main style="max-width:1000px;margin:0 auto;padding:0 10px 40px;">
+    <header style="text-align:center;margin:10px 0 24px;">
+      <h1 style="margin:0;font-weight:800;">PRODUCTOS</h1>
+      <p>Explora categorías y piezas únicas.</p>
+    </header>
+
+    <!-- Categorías de productos -->
+    <section style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+      <!-- Categoría: Literatura -->
+      <article class="categoria" style="background:#fff;border-radius:10px;padding:16px;">
+        <h3 style="margin-top:0;">Literatura</h3>
+        <p>Desde novelas clásicas hasta ediciones especiales.</p>
+        <a href="#literatura" style="text-decoration:none;">Ver más</a>
+      </article>
+
+      <!-- Categoría: Ropa -->
+      <article class="categoria" style="background:#fff;border-radius:10px;padding:16px;">
+        <h3 style="margin-top:0;">Ropa</h3>
+        <p>Estilos vintage para cada ocasión.</p>
+        <a href="#ropa" style="text-decoration:none;">Ver más</a>
+      </article>
+
+      <!-- Categoría: Gaming -->
+      <article class="categoria" style="background:#fff;border-radius:10px;padding:16px;">
+        <h3 style="margin-top:0;">Gaming</h3>
+        <p>Accesorios, consolas y más para gamers.</p>
+        <a href="#gaming" style="text-decoration:none;">Ver más</a>
+      </article>
+
+      <!-- Categoría: Oficina -->
+      <article class="categoria" style="background:#fff;border-radius:10px;padding:16px;">
+        <h3 style="margin-top:0;">Oficina</h3>
+        <p>Todo lo necesario para un espacio de trabajo productivo.</p>
+        <a href="#oficina" style="text-decoration:none;">Ver más</a>
+      </article>
+
+      <!-- Categoría: Bar -->
+      <article class="categoria" style="background:#fff;border-radius:10px;padding:16px;">
+        <h3 style="margin-top:0;">Bar</h3>
+        <p>Accesorios para tu espacio de bebidas y cócteles.</p>
+        <a href="#bar" style="text-decoration:none;">Ver más</a>
+      </article>
+
+      <!-- Categoría: Cocina -->
+      <article class="categoria" style="background:#fff;border-radius:10px;padding:16px;">
+        <h3 style="margin-top:0;">Cocina</h3>
+        <p>Objetos para poder cocinar de una manera mas actual.</p>
+        <a href="#cocina" style="text-decoration:none;">Ver más</a>
+      </article>
+
+      <!-- Categoría: Herramientas -->
+      <article class="categoria" style="background:#fff;border-radius:10px;padding:16px;">
+        <h3 style="margin-top:0;">Herramientas</h3>
+        <p>Dispositivos, herramientas y demas para reparar.</p>
+        <a href="#herramienta" style="text-decoration:none;">Ver más</a>
+      </article>
+
+      <!-- Categoría: Videojuegos -->
+      <article class="categoria" style="background:#fff;border-radius:10px;padding:16px;">
+        <h3 style="margin-top:0;">Videojuegos</h3>
+        <p>Juegos que son antiguos o modernos. Todo para garantizar tu diversion.</p>
+        <a href="#videojuegos" style="text-decoration:none;">Ver más</a>
+      </article>
+    </section>
+
+    <!-- Productos de cada categoría -->
+    <section id="literatura">
+      <h2>Literatura</h2>
+      <div class="productos-grid">
+        <article class="producto">
+          <img src="imagen2/lacarretera.png" alt="La Carretera"/>
+          <h3>La carretera</h3>
+          <p>Cormac McCarthy</p>
+          <p>Post-apocalipsis • Relación padre-hijo • Narrativa cruda y poética</p>
+          <strong>$20.50</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/1984.png" alt="1984"/>
+          <h3>1984</h3>
+          <p>George Orwell</p>
+          <p>Distopía política • Vigilancia totalitaria • Clásico moderno</p>
+          <strong>$12.50</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/Ruiseñor.png" alt="Matar a un ruiseñor"/>
+          <h3>Matar a un ruiseñor</h3>
+          <p>Harper Lee</p>
+          <p>Justicia racial • Narrativa desde la infancia • Premio Pulitzer</p>
+          <strong>$14.99</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/montaña.png" alt="En las montañas de la locura"/>
+          <h3>En las montañas de la locura</h3>
+          <p> H.P. Lovecraft</p>
+          <p>Expedición antártica • Civilización alienígena perdida • Terror cósmico</p>
+          <strong>$21.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/colordelcielo.png" alt="El color que cayo del cielo"/>
+          <h3>El color que cayo del cielo</h3>
+          <p> H.P. Lovecraft</p>
+          <strong>$18.50</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/llamdaCthulhu.png" alt="La llamada de Cthulhu"/>
+          <h3>La llamada de Cthulhu</h3>
+          <p>H.P. Lovecraft</p>
+          <P>Criaturas ancestrales • Horror cósmico y cultos secretos</P>
+          <strong>$19.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/HPLOVECRAFT.png" alt="El horror de Dunwich"/>
+          <h3>El horror de Dunwich</h3>
+          <p>H.P. Lovecraft</p>
+          <p>Magia oscura • Entidades invisibles • Pueblo maldito</p>
+          <strong>$18.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/pricipito.png" alt="El Principito"/>
+          <h3>El Principito</h3>
+          <p>Antoine de Saint-Exupéry</p>
+          <p>Filosofía infantil • Amor, pérdida y sentido de la vida</p>
+          <strong>$14.90</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="ropa">
+      <h2>Ropa</h2>
+      <div class="productos-grid">
+        <article class="producto">
+          <img src="imagen2/pantalon.png" alt="Pantalón cargo ancho"/>
+          <h3>Pantalón cargo ancho</h3>
+          <p>Bolsillos funcionales • Estilo utilitario • Tonos tierra o grisáceos/p>
+          <strong>$49.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/falda.png" alt="Falda plisada estilo balletcore"/>
+          <h3>Falda plisada estilo balletcore</h3>
+          <p>Inspiración artística • Colores pastel • Movimiento fluido</p>
+          <strong>$44.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/sudadera.png" alt="Sudadera con capucha minimalista"/>
+          <h3>Sudadera con capucha minimalista</h3>
+          <p>Tonos neutros • Estilo relajado y moderno</p>
+          <strong>$39.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/tortuga.png" alt="Sudadera con capucha minimalista"/>
+          <h3>Sudadera con capucha minimalista<1/h3>
+          <p>George Orwell</p>
+          <strong>$12.50</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/tortuga.png" alt="Chaleco acolchado ligero"/>
+          <h3>Chaleco acolchado ligero</h3>
+          <p>Prenda funcional • Ideal para climas frescos • Estilo deportivo/p>
+          <strong>$39.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/cuellolargo.png" alt="Jersey de punto grueso"/>
+          <h3>Jersey de punto grueso</h3>
+          <p>Ideal para invierno • Textura cálida • Colores tierra</p>
+          <strong>$44.90</strong>
+        </article>
+      </div>
+    </section>
+
+     <section id="Gaming">
+      <h2>Gaming</h2>
+      <div class="productos-grid">
+        <article class="producto">
+          <img src="imagen2/Consola5.png" alt="PlayStation 5"/>
+          <h3>PlayStation 5</h3>
+          <p>Rendimiento 4K • SSD ultrarrápido • Juegos exclusivos como Spider-Man </p>
+          <strong>$549.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/xbox x.png" alt="Xbox Series X"/>
+          <h3>Xbox Series X</h3>
+          <p>Potencia gráfica • Game Pass ilimitado • Compatible con generaciones anteriores</p>
+          <strong>$499.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/xbox s.png" alt="Xbox Series S"/>
+          <h3>Xbox Series S</h3>
+          <p>Económica y digital • Rendimiento sólido • Acceso a Game Pass</p>
+          <strong>$299.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/itari.png" alt="Atari 2600"/>
+          <h3>Atari 2600</h3>
+          <p>Pionera del gaming doméstico • Space Invaders, Pitfall • Valor histórico</p>
+          <strong>$149.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/play2.png" alt="PlayStation 2"/>
+          <h3>PlayStation 2</h3>
+          <p>Biblioteca más grande de la historia • Compatible con DVD • Clásicos como GTA y God of Warl</p>
+          <strong>$99.00</strong>
+        </article>
+      </div>
+    </section>
+
+     <section id="oficina">
+      <h2>Oficina</h2>
+      <div class="productos-grid">
+        <article class="producto">
+          <img src="imagen2/pcoficina.png" alt="El Gran Gatsby"/>
+          <h3>Escritorio ergonómico ajustable</h3>
+          <p>Altura regulable • Ideal para trabajar de pie o sentado • Superficie amplia</p>
+          <strong>$249.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/sillaoficina.png" alt="1984"/>
+          <h3>Silla ergonómica de oficina</h3>
+          <p>Soporte lumbar • Reposacabezas ajustable • Material transpirable</p>
+          <strong>>$199.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/cajaordenada.png" alt="Matar a un ruiseñor"/>
+          <h3>Organizador de escritorio multifunción</h3>
+          <p>Compartimentos para papelería • Diseño compacto • Material acrílico o madera</p>
+          <strong>$29.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/pcoficina.png" alt="1984"/>
+          <h3>Monitor 27" para productividad</h3>
+          <p>Resolución 4K • Panel IPS • Ideal para multitarea y edición</p>
+          <strong>$299.00</strong>
+        </article>
+      </div>
+    </section>
+
+     <section id="bar">
+      <h2>Bar</h2>
+      <div class="productos-grid">
+        <article class="producto">
+          <img src="imagen2/setdebar.png" alt="El Gran Gatsby"/>
+          <h3>Set de coctelería profesional</h3>
+          <p>Shaker, jigger, colador, cuchara • Acero inoxidable • Ideal para mixología</p>
+          <strong>$39.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/hieloportatil.png" alt="1984"/>
+          <h3>Máquina de hielo portátil</h3>
+          <p>Produce hielo en 6–8 minutos • Ideal para fiestas y reuniones</p>
+          <strong>$119.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/estantecopas.png" alt="Estante mural para botellas"/>
+          <h3>Estante mural para botellas</h3>
+          <p>Diseño vertical • Ahorro de espacio • Estilo industrial o rústico</p>
+          <strong>$49.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/guardarcopas.png" alt="Colgador de copas"/>
+          <h3>Colgador de copas</h3>
+          <p>Montaje bajo estante • Organiza copas de vino y cóctel</p>
+          <strong>$24.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/antideslizante.png" alt="Tapete antideslizante para barra"/>
+          <h3>Tapete antideslizante para barra</h3>
+          <p>Superficie de goma • Facilita el trabajo con bebidas • Fácil de limpiar</p>
+          <strong>$14.90</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="cocina">
+      <h2>Cocina</h2>
+      <div class="productos-grid">
+        <article class="producto">
+          <img src="imagen2/grifo.png" alt="Grifería inteligente táctil"/>
+          <h3>Grifería inteligente táctil</h3>
+          <p>Activación sin contacto • Control de temperatura y caudal • Diseño minimalista</p>
+          <strong>$199.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/refri.png" alt="Refrigerador con pantalla inteligente"/>
+          <h3>Refrigerador con pantalla inteligente</h3>
+          <p>Inventario automático • Recetas sugeridas • Control de temperatura por zonas</p>
+          <strong>$1,299.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/encimera.png" alt="Encimera de porcelánico ultrarresistente"/>
+          <h3>Encimera de porcelánico ultrarresistente</h3>
+          <p>Resistente al calor y rayaduras • Estética moderna • Fácil limpieza</p>
+          <strong>$799.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/luces.png" alt="Iluminación LED bajo muebles"/>
+          <h3>Iluminación LED bajo muebles</h3>
+          <p>Luz cálida o fría • Sensor de movimiento • Mejora visibilidad</p>
+          <strong>$39.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/tostadora.png" alt="Tostadora inteligente con pantalla táctil"/>
+          <h3>Tostadora inteligente con pantalla táctil</h3>
+          <p>Control de dorado • Ranuras anchas • Función descongelar</p>
+          <strong>$59.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/desifectante.png" alt="Dispensador automático de jabón para cocina"/>
+          <h3>Dispensador automático de jabón para cocina</h3>
+          <p>Sensor infrarrojo • Recargable • Diseño elegante</p>
+          <strong>$24.90</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="herramientas">
+      <h2>Herramientas</h2>
+      <div class="productos-grid">
+        <article class="producto">
+          <img src="imagen2/martillo.png" alt="Martillo multiusos (18)"/>
+          <h3>Martillo multiusos (18)</h3>
+          <p>Para clavar, ajustar y demoler • Mango antideslizante • Garantía de por vida (Estwing E3-22C)</p>
+          <strong>$48.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/taladro.png" alt="Taladro inalámbrico de alto rendimiento"/>
+          <h3>Taladro inalámbrico de alto rendimiento</h3>
+          <p>Batería de litio • Velocidad variable • Ideal para madera, metal y concreto</p>
+          <strong>$129.00</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/maquina.png" alt="Multímetro digital inteligente"/>
+          <h3>Multímetro digital inteligente</h3>
+          <p>Medición de voltaje, resistencia y continuidad • Pantalla LCD</p>
+          <strong>$34.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/pistola.png" alt="Pistola de calor digital"/>
+          <h3>Pistola de calor digital</h3>
+          <p>Ideal para pintura, plásticos y electrónica • Control de temperatura</p>
+          <strong>$49.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/reforzado.png" alt="Guantes de trabajo con protección reforzada"/>
+          <h3>Guantes de trabajo con protección reforzada</h3>
+          <p>Antideslizantes • Resistentes a cortes • Cómodos para uso prolongado</p>
+          <strong>$19.90</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="videojuegos">
+      <h2>Videojuegos</h2>
+      <div class="productos-grid">
+        <article class="producto">
+          <img src="imagen2/Dragon Ball.png" alt="Dragon Ball Z: Budokai Tenkaichi 3"/>
+          <h3>Dragon Ball Z: Budokai Tenkaichi 3</h3>
+          <p>Clásico de culto • Más de 160 personajes • Modo historia, duelo y supervivencia</p>
+          <strong>$19.90 – $39.90</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/Solo Leveling G.jpg" alt="Solo Leveling: Arise"/>
+          <h3>Solo Leveling: Arise </h3>
+          <p>Basado en el manhwa • Acción intensa • PvE, PvP y cooperativo online</p>
+          <strong>$10.99</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/God of war.png" alt="God of War"/>
+          <h3>God of War </h3>
+          <p>Inicio de la saga • Mitología griega • Kratos busca venganza contra Ares</p>
+          <strong>$15 – $35 </strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/God of war 2.png" alt="God of War II"/>
+          <h3>God of War II</h3>
+          <p>Secuela directa • También en God of War Collection HD</p>
+          <strong>$15 – $35</strong>
+        </article>
+        <article class="producto">
+          <img src="imagen2/God of war 3.png" alt="God of War III"/>
+          <h3>God of War III/h3>
+          <p>Gráficos mejorados en PS4 • Final de la saga griega </p>
+          <strong>$19 – $39 </strong>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer style="max-width:1000px;margin:0 auto 40px;padding:16px 10px;text-align:center;">
+    <small>© 2025 Tienda Vintage — Catálogo de productos</small>
+  </footer>
+</body>
+</html>
